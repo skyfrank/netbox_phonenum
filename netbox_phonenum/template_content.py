@@ -30,4 +30,6 @@ class TenantPhoneNumberSummary(PluginTemplateExtension):
         )
 
 
-template_extensions = [TenantPhoneNumberSummary]
+template_extensions = [
+    TenantPhoneNumberSummary,
+]
