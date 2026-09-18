@@ -88,10 +88,11 @@ class NumberSerializer(NetBoxModelSerializer):
         allow_null=True
     )
     tenant = TenantSerializer(required=False, allow_null=True, nested=True)
+    device = DeviceSerializer(required=False, allow_null=True, nested=True)
 
     class Meta:
         model = Number
         fields = (
-            "id", "name", "description", "is_used", "pool", "tenant"
+            "id", "name", "description", "is_used", "pool", "tenant", "device"
         )
         brief_fields = ("id", "name", "is_used", "tenant")

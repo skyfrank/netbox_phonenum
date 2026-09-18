@@ -145,6 +145,12 @@ class NumberFilterSet(BaseFilterSet):
         to_field_name='id',
         label='Tenant',
     )
+    device = django_filters.ModelMultipleChoiceFilter(
+        queryset=Device.objects.all(),
+        field_name='device__id',
+        to_field_name='id',
+        label='Device (id)',
+    )
 
     description = django_filters.ModelMultipleChoiceFilter(
         queryset=Number.objects.all(),
@@ -160,7 +166,7 @@ class NumberFilterSet(BaseFilterSet):
 
     class Meta():
         model = Number
-        fields = ('name', 'is_used')
+        fields = ('name', 'is_used', 'device')
 
     def search(self, queryset, name, value):
         if not value.strip():

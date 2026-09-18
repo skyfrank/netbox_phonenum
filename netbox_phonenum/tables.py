@@ -93,6 +93,7 @@ class NumberTable(BaseTable):
     description = tables.LinkColumn()
     is_used = tables.BooleanColumn(verbose_name="Used")
     pool = tables.LinkColumn()
+    device = tables.LinkColumn()
     
     tenant = tables.Column(
         accessor='effective_tenant',
@@ -111,4 +112,15 @@ class NumberTable(BaseTable):
 
     class Meta(BaseTable.Meta):
         model = Number
-        fields = ('pk', 'name', 'description', 'is_used', 'pool', 'tenant', 'site')
+        fields = ('pk', 'name', 'description', 'is_used', 'pool', 'tenant', 'site', 'device')
+
+
+class DeviceNumberTable(BaseTable):
+    name = tables.LinkColumn()
+    pool = tables.LinkColumn()
+    tenant = tables.Column(accessor='effective_tenant', linkify=True, verbose_name='Tenant')
+    is_used = tables.BooleanColumn(verbose_name='Used')
+
+    class Meta(BaseTable.Meta):
+        model = Number
+        fields = ('name', 'pool', 'tenant', 'description', 'is_used')

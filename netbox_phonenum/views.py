@@ -78,6 +78,23 @@ class DevicePoolsView(generic.ObjectChildrenView):
         return self.child_model.objects.restrict(request.user, "view").filter(device=parent)
 
 
+@register_model_view(Device, "phone_numbers", path="phone_numbers")
+class DeviceNumbersView(generic.ObjectChildrenView):
+    queryset = Device.objects.all()
+    child_model = Number
+    table = tables.DeviceNumberTable
+    tab = ViewTab(
+        label=_("Voice Numbers"),
+        badge=lambda obj: Number.objects.filter(device=obj).count(),
+        permission="voipbox_plugin.view_number",
+        weight=2251,
+        hide_if_empty=True,
+    )
+
+    def get_children(self, request, parent):
+        return self.child_model.objects.restrict(request.user, "view").filter(device=parent)
+
+
 @register_model_view(VoiceCircuit, "list", path="", detail=False)
 class VoiceCircuitListView(generic.ObjectListView):
     queryset = VoiceCircuit.objects.prefetch_related("pools", "numbers")
@@ -128,13 +145,13 @@ class VoiceCircuitBulkImportView(generic.BulkImportView):
 
 @register_model_view(Number)
 class NumberView(generic.ObjectView):
-    queryset = Number.objects.select_related("pool", "tenant", "pool__tenant", "pool__site")
+    queryset = Number.objects.select_related("device", "pool", "tenant", "pool__tenant", "pool__site")
     template_name = "netbox_phonenum/number.html"
 
 
 @register_model_view(Number, "list", path="", detail=False)
 class NumberListView(generic.ObjectListView):
-    queryset = Number.objects.select_related("pool", "tenant", "pool__tenant", "pool__site")
+    queryset = Number.objects.select_related("device", "pool", "tenant", "pool__tenant", "pool__site")
     filterset = filters.NumberFilterSet
     filterset_form = forms.NumberFilterForm
     table = tables.NumberTable

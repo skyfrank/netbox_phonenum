@@ -319,6 +319,13 @@ class Number(NetBoxModel):
         blank=True,
         null=True
     )
+    device = models.ForeignKey(
+        to="dcim.Device",
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name="phone_numbers"
+    )
 
     pool = models.ForeignKey(
         Pool,

@@ -30,6 +30,23 @@ class TenantPhoneNumberSummary(PluginTemplateExtension):
         )
 
 
+class DeviceNumberLink(PluginTemplateExtension):
+    models = ["dcim.device"]
+
+    def right_page(self):
+        device = self.context["object"]
+        numbers = Number.objects.filter(device=device).select_related("pool", "tenant", "pool__tenant")
+
+        if not numbers.exists():
+            return ""
+
+        return self.render(
+            "netbox_phonenum/device_number_links.html",
+            extra_context={"numbers": numbers},
+        )
+
+
 template_extensions = [
     TenantPhoneNumberSummary,
+    DeviceNumberLink,
 ]

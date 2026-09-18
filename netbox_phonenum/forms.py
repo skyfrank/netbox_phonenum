@@ -431,6 +431,7 @@ class NumberEditForm(NetBoxModelForm):
 
     pool = DynamicModelChoiceField(queryset=Pool.objects.all(), required=False)
     tenant = DynamicModelChoiceField(queryset=Tenant.objects.all(), required=False)
+    device = DynamicModelChoiceField(queryset=Device.objects.all(), required=False)
     name = forms.CharField(
         required=True,
         widget=forms.TextInput(
@@ -462,7 +463,7 @@ class NumberEditForm(NetBoxModelForm):
 
     class Meta:
         model = Number
-        fields = ('pool', 'tenant', 'name', 'description', 'is_used')
+        fields = ('pool', 'tenant', 'device', 'name', 'description', 'is_used')
     
     def clean(self):
         super().clean()
@@ -520,11 +521,17 @@ class NumberCSVForm(CSVModelForm):
         to_field_name='name',
         help_text='Assigned tenant for numbers without a pool'
     )
+    device = CSVModelChoiceField(
+        queryset=Device.objects.all(),
+        required=False,
+        to_field_name='name',
+        help_text='Assigned device'
+    )
 
     class Meta:
         model = Number
         fields = [
-            'name', 'description', 'is_used', 'pool', 'tenant']
+            'name', 'description', 'is_used', 'pool', 'tenant', 'device']
 
 class NumberBulkEditForm(BulkEditForm):
     pk = forms.ModelMultipleChoiceField(
@@ -546,9 +553,15 @@ class NumberBulkEditForm(BulkEditForm):
         required=False,
         null_option='None',
     )
+    device = DynamicModelChoiceField(
+        queryset=Device.objects.all(),
+        to_field_name='id',
+        required=False,
+        null_option='None',
+    )
 
     class Meta:
-        nullable_fields = ('description', 'tenant')
+        nullable_fields = ('description', 'tenant', 'device')
 
 class NumberFilterForm(forms.Form):
     model = Number
@@ -567,6 +580,12 @@ class NumberFilterForm(forms.Form):
 
     tenant = DynamicModelMultipleChoiceField(
         queryset=Tenant.objects.all(),
+        to_field_name='id',
+        required=False,
+        null_option='None',
+    )
+    device = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(),
         to_field_name='id',
         required=False,
         null_option='None',
