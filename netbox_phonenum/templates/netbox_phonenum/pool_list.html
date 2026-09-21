@@ -19,13 +19,13 @@
 
                             {% url 'plugins:netbox_phonenum:pool_list' %}{% querystring request depth__lte=None page=1 %}">{% trans "Clear" %}</a>
                 </li>
+                {% for i in 16|as_range %}
+                    <li><a class="dropdown-item" href="
+                            {% url 'plugins:netbox_phonenum:pool_list' %}{% querystring request depth__lte=i page=1 %}">
+                        {{ i }} {% if request.GET.depth__lte == i %}<i class="mdi mdi-check-bold"></i>{% endif %}
+                    </a></li>
+                {% endfor %}
             {% endif %}
-            {% for i in 16|as_range %}
-                <li><a class="dropdown-item" href="
-                        {% url 'plugins:netbox_phonenum:pool_list' %}{% querystring request depth__lte=i page=1 %}">
-                    {{ i }} {% if request.GET.depth__lte == i %}<i class="mdi mdi-check-bold"></i>{% endif %}
-                </a></li>
-            {% endfor %}
         </ul>
     </div>
     <div class="dropdown">

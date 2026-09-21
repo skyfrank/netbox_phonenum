@@ -16,7 +16,7 @@ class Migration(migrations.Migration):
             model_name="number",
             name="device",
             field=models.ForeignKey(
-                blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name="voipbox_numbers", to="dcim.device"
+                blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name="phone_numbers", to="dcim.device"
             ),
         ),
     ]
