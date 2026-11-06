@@ -1,5 +1,16 @@
 <div class="card">
-    <h2 class="card-header">Voice Numbers</h2>
+    <h2 class="card-header">Voice Numbers
+        <div class="card-actions">
+            {% if not numbers.exists %}
+                <a href="{% url 'plugins:netbox_phonenum:number_add' %}?device={{ device.id }}&tenant={{ tenant.id }}&return_url={{ request.path }}" class="btn btn-ghost-primary btn-sm">
+                    <i class="mdi mdi-plus">Add number</i>
+                </a>
+            {% endif %}
+            <a href="{% url 'plugins:netbox_phonenum:pool_add' %}?device={{ device.id }}&tenant={{ tenant.id }}&site={{ device.site.id }}&return_url={{ request.path }}" class="btn btn-ghost-primary btn-sm">
+                <i class="mdi mdi-plus">Add pool</i>
+            </a>
+        </div>
+    </h2>
     <table class="table table-hover attr-table">
         <thead>
             <tr>

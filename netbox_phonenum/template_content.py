@@ -36,13 +36,14 @@ class DeviceNumberLink(PluginTemplateExtension):
     def right_page(self):
         device = self.context["object"]
         numbers = Number.objects.filter(device=device).select_related("pool", "tenant", "pool__tenant")
+        tenant = device.tenant
 
-        if not numbers.exists():
-            return ""
+        # if not numbers.exists():
+        #     return ""
 
         return self.render(
             "netbox_phonenum/device_number_links.html",
-            extra_context={"numbers": numbers},
+            extra_context={"numbers": numbers, "device": device, "tenant": tenant},
         )
 
 

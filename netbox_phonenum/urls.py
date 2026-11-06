@@ -8,6 +8,7 @@ urlpatterns = (
     path(
         "pool/",
         include(get_model_urls("netbox_phonenum", "pool", detail=False)),
+        name="pool_add"
     ),
     path(
         "pool/<int:pk>/",
@@ -24,6 +25,7 @@ urlpatterns = (
     path(
         "number/",
         include(get_model_urls("netbox_phonenum", "number", detail=False)),
+        name="number_add"
     ),
     path(
         "number/<int:pk>/",
