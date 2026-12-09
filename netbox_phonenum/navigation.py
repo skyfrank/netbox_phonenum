@@ -1,5 +1,6 @@
 from packaging import version
 from django.conf import settings
+from django.utils.translation import gettext_lazy as _
 
 from netbox.plugins import PluginMenuItem, PluginMenu, PluginMenuButton
 
@@ -63,7 +64,7 @@ plugin_menu = (
 
 if plugin_settings.get("top_level_menu", True):
     menu = PluginMenu(
-        label="Phonenum Plugin",
+        label=_("Telephony"),
         groups=(("Voice", plugin_menu),),
         icon_class="mdi mdi-phone-dial",
     )
